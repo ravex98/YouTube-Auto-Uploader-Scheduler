@@ -1,0 +1,97 @@
+============================================================
+  HOW TO USE: YouTube Studio Bulk Uploader & Scheduler
+  Folder: C:\Users\Zoro\Documents\AntiGravity\YT_Auto_Uploader
+============================================================
+
+1. PREPARE YOUR VIDEOS ("Videos" folder)
+----------------------------------------
+- Open the "Videos" folder inside this directory.
+- Rename your video files strictly as numbers starting from 1:
+    1.mp4
+    2.mp4
+    3.mp4
+    4.mp4
+    ...
+- Supported extensions: .mp4, .mov, .mkv, .webm, .avi, .m4v
+  (Line 1 of title.txt uploads Videos\1.*, Line 2 uploads Videos\2.*, etc.)
+
+
+2. FILL OUT "title.txt"
+-----------------------
+- Open "title.txt" in this folder.
+- Add one video per line using this exact format:
+
+    title:Date:month:year:Hours:Minutes
+
+  Rules:
+  - title   = Your YouTube video title (max 100 characters; colons like "Heist 101: Part 1" are safe).
+  - Date    = Day of month (1 to 31, e.g. 05 or 5)
+  - month   = Month number (1 to 12) OR month name (Dec or December)
+  - year    = 4-digit year (e.g. 2026)
+  - Hours   = 24-hour format (00 to 23 — e.g. 19 = 7:00 PM, 09 = 9:00 AM)
+  - Minutes = Minutes (00 to 59 — e.g. 00, 30)
+  - Lines starting with # are ignored as comments.
+
+  Example title.txt:
+    They Dug 256 Feet Under Brazil's Central Bank:05:12:2026:19:00
+    How Thieves Cracked the Antwerp Diamond Vault:06:12:2026:19:00
+    Mystery #3: The Ghost Ship:07:Dec:2026:18:30
+
+
+3. ONE-TIME DEPENDENCY CHECK
+----------------------------
+- Playwright must be installed for Python (already installed if you used this setup):
+    pip install -r requirements.txt
+    playwright install chromium   (optional — uses your installed Brave/Chrome/Edge)
+
+
+4. RUN THE BOT
+--------------
+- Open PowerShell / Terminal in this folder and run:
+    cd "C:\Users\Zoro\Documents\AntiGravity\YT_Auto_Uploader"
+    python uploader.py
+
+- Answer the 3 short prompts:
+    1) Action:
+         1 = Schedule every video using Date:month:year:Hours:Minutes in title.txt
+         2 = Upload / Publish immediately (choose Public, Unlisted, or Private)
+    2) Made for Kids? (y/n) -> usually "n"
+    3) Browser:
+         1 = Brave (default)
+         2 = Google Chrome
+         3 = Microsoft Edge
+
+- A browser window opens automatically using a dedicated profile folder:
+    .\browser_profile\
+
+- FIRST RUN ONLY: Log into your Google / YouTube account in that browser window.
+  (Future runs remember your login automatically.)
+- Keep YouTube Studio (https://studio.youtube.com) open in that window.
+- Come back to the terminal and press ENTER.
+
+
+5. WHAT HAPPENS NEXT
+--------------------
+- The bot opens a clean Studio tab per video, uploads each numbered file,
+  sets Title + Audience + Schedule Date/Time (or immediate visibility),
+  waits for "Saving..." to finish, and clicks Schedule/Publish.
+- After uploading all videos, it runs a Draft check pass across Content -> Shorts
+  and Content -> Videos to convert any remaining Drafts into Scheduled/Published.
+- Progress is saved in "upload_progress.json": if stopped (or if YouTube hits
+  a daily upload limit), running "python uploader.py" again skips finished videos
+  and resumes from the next one.
+  (Delete "upload_progress.json" when starting a brand-new batch of videos.)
+
+
+6. COMMON ERRORS & FIXES
+------------------------
+- "Missing files: Videos\3.mp4":
+    Make sure the count of lines in title.txt matches 1.*, 2.*, 3.* in Videos\.
+- "Daily upload limit reached":
+    Wait 24 hours for YouTube's quota reset, then run python uploader.py again
+    to resume cleanly.
+- Channel Upload Defaults (Ko-fi / social links):
+    Default descriptions configured in Studio -> Settings -> Upload defaults are
+    preserved automatically.
+============================================================
+

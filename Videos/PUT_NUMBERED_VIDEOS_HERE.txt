@@ -1,0 +1,6 @@
+Place numbered video files in this folder matching each line of ..\title.txt:
+1.mp4
+2.mp4
+3.mp4
+...
+
